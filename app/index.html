@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="38 real Black Friday deals, each price checked 28 Nov 2026 at its store or in a deals source that names the store, with an honest verdict on every one.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="beacon-mark" aria-hidden="true">◉</p>
+    <div>
+      <h1>Bargain Beacon</h1>
+      <p class="tagline">Black Friday 2026, lit up. Every price checked today — and every deal given an honest verdict.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="stats" class="stats" aria-label="Deal summary"></section>
+  <p id="checked-line" class="checked-line"></p>
+
+  <section class="featured" aria-label="Best deals of the day">
+    <h2>Best of the day — new all-time lows</h2>
+    <div id="featured-grid" class="grid"></div>
+  </section>
+
+  <div id="list-view">
+    <section class="controls" aria-label="Search and filters">
+      <label class="search-label">Search
+        <input id="search" type="search" placeholder="Try “sony”, “oled”, “macbook”…">
+      </label>
+      <div id="category-chips" class="chips" role="group" aria-label="Category"></div>
+      <div class="selects">
+        <label>Store
+          <select id="store-filter"></select>
+        </label>
+        <label>At least
+          <select id="discount-filter">
+            <option value="0">Any discount</option>
+            <option value="20">20% off</option>
+            <option value="30">30% off</option>
+            <option value="40">40% off</option>
+            <option value="50">50% off</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort-select"></select>
+        </label>
+      </div>
+    </section>
+    <p id="result-count" class="result-count"></p>
+    <div id="deal-grid" class="grid"></div>
+  </div>
+
+  <section id="detail-view" hidden></section>
+
+  <section class="method" aria-label="How deals are checked">
+    <h2>How to read this finder</h2>
+    <ul class="verdict-key">
+      <li><span class="verdict verdict-new-low">NEW LOW</span> — the lowest price we have seen for this product.</li>
+      <li><span class="verdict verdict-strong">STRONG</span> — a deep, genuine cut worth buying now.</li>
+      <li><span class="verdict verdict-routine">ROUTINE</span> — a real discount, but nothing special; it has been this cheap before.</li>
+      <li><span class="verdict verdict-inflated">INFLATED</span> — the “usual” price is padded, so the discount is mostly theatre.</li>
+    </ul>
+    <p>Every deal names the store, the sale price, the usual price, the discount, the source that showed the price, and the time it was checked. Store links open the store’s search for that exact model. Prices move fast on Black Friday — the store page is the final word.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Bargain Beacon — an independent deal finder built for Black Friday 2026. Not affiliated with any store. Prices checked 28 Nov 2026.</p>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
