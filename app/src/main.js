@@ -73,11 +73,18 @@ function syncControls() {
   });
 }
 
+function filteringActive() {
+  return !!(state.q || state.category !== 'all' || state.store !== 'all' || state.minDiscount);
+}
+
 function refresh() {
   const filtered = applyFilters(DEALS, state);
   const sorted = sortDeals(filtered, state.sort);
   renderList($('#deal-grid'), sorted);
   renderCount($('#result-count'), sorted.length, DEALS.length);
+  // While the shopper is narrowing the list, the featured shelf steps aside
+  // so the matching deals are what they see.
+  $('#featured').hidden = filteringActive();
   writeUrlParams();
 }
 
@@ -91,10 +98,12 @@ function route() {
     renderDetail(detailView, deal);
     listView.hidden = true;
     detailView.hidden = false;
-    window.scrollTo(0, 0);
+    $('#featured').hidden = true;
+    detailView.scrollIntoView();
   } else {
     listView.hidden = false;
     detailView.hidden = true;
+    $('#featured').hidden = filteringActive();
   }
 }
 

@@ -2,7 +2,8 @@
 // Renders one deal with its full evidence, its store link and the
 // same-product comparison table across stores.
 
-import { discountOf, savedOf, categoryLabel, money } from './render.js';
+import { discountOf, savedOf } from './filters.js';
+import { categoryLabel, money } from './render.js';
 import { compareRows, hasComparison } from './compare.js';
 
 function comparisonTable(deal) {

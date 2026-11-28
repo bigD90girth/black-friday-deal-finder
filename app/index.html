@@ -22,35 +22,36 @@
   <section id="stats" class="stats" aria-label="Deal summary"></section>
   <p id="checked-line" class="checked-line"></p>
 
-  <section class="featured" aria-label="Best deals of the day">
+  <section class="controls" aria-label="Search and filters">
+    <label class="search-label">Search
+      <input id="search" type="search" placeholder="Try “sony”, “oled”, “macbook”…">
+    </label>
+    <div id="category-chips" class="chips" role="group" aria-label="Category"></div>
+    <div class="selects">
+      <label>Store
+        <select id="store-filter"></select>
+      </label>
+      <label>At least
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="20">20% off</option>
+          <option value="30">30% off</option>
+          <option value="40">40% off</option>
+          <option value="50">50% off</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-select"></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="featured" id="featured" aria-label="Best deals of the day">
     <h2>Best of the day — new all-time lows</h2>
     <div id="featured-grid" class="grid"></div>
   </section>
 
   <div id="list-view">
-    <section class="controls" aria-label="Search and filters">
-      <label class="search-label">Search
-        <input id="search" type="search" placeholder="Try “sony”, “oled”, “macbook”…">
-      </label>
-      <div id="category-chips" class="chips" role="group" aria-label="Category"></div>
-      <div class="selects">
-        <label>Store
-          <select id="store-filter"></select>
-        </label>
-        <label>At least
-          <select id="discount-filter">
-            <option value="0">Any discount</option>
-            <option value="20">20% off</option>
-            <option value="30">30% off</option>
-            <option value="40">40% off</option>
-            <option value="50">50% off</option>
-          </select>
-        </label>
-        <label>Sort by
-          <select id="sort-select"></select>
-        </label>
-      </div>
-    </section>
     <p id="result-count" class="result-count"></p>
     <div id="deal-grid" class="grid"></div>
   </div>

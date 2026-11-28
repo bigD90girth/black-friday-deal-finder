@@ -4,7 +4,7 @@
 // store showed that price. Store links open the store's search for the exact
 // model, so the matching product is the first result.
 
-export const CHECKED_AT = '28 Nov 2026, 14:30 WIB';
+export const CHECKED_AT = '28 Nov 2026, 14:10 WIB';
 
 export const CATEGORIES = [
   { id: 'tv', label: 'TVs' },
