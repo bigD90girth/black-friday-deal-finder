@@ -33,14 +33,14 @@ function writeUrlParams() {
 }
 
 function buildControls() {
-  const categoryChips = $('#category-chips');
-  categoryChips.innerHTML = `<button type="button" data-cat="all" class="chip active">All</button>` +
+  const chips = $('#category-chips');
+  chips.innerHTML = `<button type="button" data-cat="all" class="chip active">All</button>` +
     CATEGORIES.map((c) => `<button type="button" data-cat="${c.id}" class="chip">${c.label}</button>`).join('');
-  categoryChips.addEventListener('click', (event) => {
+  chips.addEventListener('click', (event) => {
     const button = event.target.closest('[data-cat]');
     if (!button) return;
     state.category = button.dataset.cat;
-    categoryChips.querySelectorAll('.chip').forEach((chip) => {
+    chips.querySelectorAll('.chip').forEach((chip) => {
       chip.classList.toggle('active', chip === button);
     });
     refresh();
@@ -82,7 +82,7 @@ function refresh() {
   const sorted = sortDeals(filtered, state.sort);
   renderList($('#deal-grid'), sorted);
   renderCount($('#result-count'), sorted.length, DEALS.length);
-  // While the shopper is narrowing the list, the featured shelf steps aside
+  // While the shopper narrows the list, the featured shelf steps aside
   // so the matching deals are what they see.
   $('#featured').hidden = filteringActive();
   writeUrlParams();
@@ -95,7 +95,7 @@ function route() {
   const detailView = $('#detail-view');
   if (match) {
     const deal = DEALS.find((d) => d.id === match[1]);
-    renderDetail(detailView, deal);
+    renderDetail(detailView, deal, DEALS);
     listView.hidden = true;
     detailView.hidden = false;
     $('#featured').hidden = true;

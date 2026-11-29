@@ -1,9 +1,9 @@
-// Deal detail view, opened on hash routes like #/deal/sony-xm6.
-// Renders one deal with its full evidence, its store link and the
-// same-product comparison table across stores.
+// Deal detail view, opened on hash routes like #/deal/airpods-pro-3.
+// One deal with its full evidence, its store link, the same-product
+// comparison table across stores, and a strip of more new lows.
 
-import { discountOf, savedOf } from './filters.js';
-import { categoryLabel, money } from './render.js';
+import { discountOf, savedOf, featuredDeals } from './filters.js';
+import { categoryLabel, money, dealCard } from './render.js';
 import { compareRows, hasComparison } from './compare.js';
 
 function comparisonTable(deal) {
@@ -25,7 +25,16 @@ function comparisonTable(deal) {
   </section>`;
 }
 
-export function renderDetail(container, deal) {
+function moreLows(deal, allDeals) {
+  const others = featuredDeals(allDeals, 6).filter((d) => d.id !== deal.id).slice(0, 3);
+  if (!others.length) return '';
+  return `<section class="more-lows">
+    <h3>More new all-time lows</h3>
+    <div class="grid">${others.map(dealCard).join('')}</div>
+  </section>`;
+}
+
+export function renderDetail(container, deal, allDeals) {
   if (!deal) {
     container.innerHTML = `<p class="empty">That deal is not in this finder. <a href="#/">Back to all deals</a></p>`;
     return;
@@ -34,7 +43,7 @@ export function renderDetail(container, deal) {
   container.innerHTML = `<article class="detail">
     <p class="detail-back"><a href="#/">← All deals</a></p>
     <div class="card-top">
-      <span class="verdict verdict-${deal.verdict.toLowerCase().replace(' ', '-')}">${deal.verdict}</span>
+      <span class="verdict verdict-${deal.verdict.toLowerCase().split(' ').join('-')}">${deal.verdict}</span>
       <span class="off">-${pct}%</span>
     </div>
     <h2>${deal.name}</h2>
@@ -47,6 +56,7 @@ export function renderDetail(container, deal) {
       <a class="btn-store" href="${deal.url}" target="_blank" rel="noopener">View at ${deal.store} ↗</a>
     </div>
     ${comparisonTable(deal)}
+    ${moreLows(deal, allDeals)}
     <p class="detail-note">Prices change fast on Black Friday. The store page is the final word; the check time above is when this price was read.</p>
   </article>`;
 }

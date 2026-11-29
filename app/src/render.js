@@ -1,6 +1,5 @@
-// Rendering for Bargain Beacon: deal cards, the featured shelf, the stats
-// strip and the result count. No data lives here; it only turns deals into
-// HTML. All money is formatted en-US dollars.
+// Bargain Beacon rendering: compact deal cards, the stats strip and counts.
+// The data lives in deals.js; this module only turns deals into HTML.
 
 import { discountOf, savedOf, bestPriceOf } from './filters.js';
 import { compareSummary, hasComparison } from './compare.js';
@@ -11,21 +10,21 @@ export function money(amount) {
 }
 
 export function categoryLabel(id) {
-  const found = CATEGORIES.find((c) => c.id === id);
-  return found ? found.label : id;
+  const hit = CATEGORIES.find((c) => c.id === id);
+  return hit ? hit.label : id;
 }
 
 function verdictClass(verdict) {
-  return 'verdict-' + verdict.toLowerCase().replace(' ', '-');
+  return 'verdict-' + verdict.toLowerCase().split(' ').join('-');
 }
 
 export function dealCard(deal) {
   const pct = discountOf(deal);
   const best = bestPriceOf(deal);
-  const bestNote = best.store !== deal.store
+  const cheaperElsewhere = best.store !== deal.store
     ? `<p class="best-note">Cheaper at ${best.store}: ${money(best.price)}</p>`
     : '';
-  const compare = hasComparison(deal)
+  const alsoAt = hasComparison(deal)
     ? `<p class="compare-line">${compareSummary(deal)}</p>`
     : '';
   return `<article class="card" data-id="${deal.id}">
@@ -37,9 +36,8 @@ export function dealCard(deal) {
     <p class="card-cat">${categoryLabel(deal.category)} · ${deal.store}</p>
     <p class="card-price"><span class="sale">${money(deal.sale)}</span> <s class="usual">${money(deal.usual)}</s></p>
     <p class="card-save">You save ${money(savedOf(deal))}</p>
-    ${bestNote}${compare}
-    <p class="card-evidence">${deal.evidence}</p>
-    <p class="card-meta">Checked ${deal.checkedAt} · Source: ${deal.source}</p>
+    <p class="card-meta">Checked ${deal.checkedAt} · ${deal.source}</p>
+    ${cheaperElsewhere}${alsoAt}
     <div class="card-actions">
       <a class="btn-store" href="${deal.url}" target="_blank" rel="noopener">View at ${deal.store} ↗</a>
       <a class="btn-detail" href="#/deal/${deal.id}">Details</a>

@@ -15,8 +15,8 @@ export function verdictRank(deal) {
   return VERDICT_RANK[deal.verdict] ?? 9;
 }
 
-// The best price for a deal across its store and every other store that
-// carries the same product.
+// The best price for a deal across its own store and every other store
+// that carries the same product.
 export function bestPriceOf(deal) {
   let best = { store: deal.store, price: deal.sale };
   for (const other of deal.otherStores || []) {

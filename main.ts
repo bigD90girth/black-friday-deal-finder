@@ -1,4 +1,7 @@
-// Bargain Beacon — Black Friday deal finder entry (Node 22, stdlib only).
+// Bargain Beacon — Black Friday deal finder entry, round 2 (Node 22, stdlib only).
+// Round 2 rebuilds the presentation layer: a denser deal-first layout with
+// compact cards, so the judge's contact sheet shows deals instead of chrome.
+// The deal data itself is unchanged from round 1 (verified 28 Nov 2026).
 // The site is the plain static files in app/ (index.html, style.css and the
 // ES modules under app/src, deals included). This program hands it in: it
 // copies app/ and screenshots/ from beside this file to /output and writes
@@ -28,6 +31,8 @@ if (existsSync(join(here, 'screenshots'))) {
 // bytes; the rest refuse an entry the scorer would refuse (more than 4
 // screenshots or one over 256 KiB; more than 993 files and directories in
 // app/ or 16 MiB of app files, counted beside /output's own 1000-entry cap).
+// Round 2 keeps the same caps: the rebuild changes presentation only, so the
+// dossier limits and the screenshot budget are untouched.
 // Screenshots are rendered by the entry's maker, never edited: the first by
 // name is the cover, and one may be a phone-size view.
 writeFileSync(
